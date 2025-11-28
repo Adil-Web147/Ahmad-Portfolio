@@ -1,0 +1,240 @@
+/* -------------------------------------------
+   BASE STYLES
+------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    line-height: 1.6;
+}
+
+/* ---------- LIGHT & DARK THEMES ---------- */
+:root {
+    --bg: #ffffff;
+    --text: #222;
+    --card: #f3f3f3;
+    --border: #dcdcdc;
+    --primary: #3b82f6;
+}
+
+body.dark {
+    --bg: #111;
+    --text: #e8e8e8;
+    --card: #1b1b1b;
+    --border: #333;
+    --primary: #60a5fa;
+}
+
+/* -------------------------------------------
+   NAVIGATION
+------------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: var(--primary);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    margin-left: 20px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* -------------------------------------------
+   SECTIONS
+------------------------------------------- */
+.section {
+    padding: 60px 15%;
+}
+
+.section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+/* -------------------------------------------
+   PROFILE SECTION
+------------------------------------------- */
+.profile-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.profile-img img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+}
+
+.img-placeholder {
+    width: 180px;
+    height: 180px;
+    background: var(--card);
+    border: 2px dashed var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+}
+
+.profile-info .name {
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+
+.profile-info .title {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.summary {
+    margin-bottom: 20px;
+}
+
+/* -------------------------------------------
+   EXPERIENCE LIST
+------------------------------------------- */
+.bullet-list {
+    margin-left: 20px;
+}
+
+.bullet-list li {
+    margin-bottom: 10px;
+}
+
+/* -------------------------------------------
+   EDUCATION
+------------------------------------------- */
+.edu-item {
+    background: var(--card);
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* -------------------------------------------
+   SKILLS GRID
+------------------------------------------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.skills-grid li {
+    list-style: none;
+    background: var(--card);
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+/* -------------------------------------------
+   FOOTER
+------------------------------------------- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}
+
+/* -------------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 15px 25px;
+    }
+
+    .section {
+        padding: 50px 10%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .navbar ul {
+        display: none;
+        /* Hide menu for now (can add hamburger later) */
+    }
+
+    .navbar {
+        justify-content: space-between;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .section {
+        padding: 40px 20px;
+    }
+}
